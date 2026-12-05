@@ -1,0 +1,34 @@
+services:
+  decider:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        SM: "86"
+        CXX_ARCH: "x86-64-v3"
+    image: pplx-decider-sm86:latest
+    container_name: pplx-decider-flash-v1.3
+    restart: unless-stopped
+    gpus: all
+    ports:
+      - "127.0.0.1:8741:8741"
+    volumes:
+      - ${MODEL_DIR:?Set MODEL_DIR to local pplx-decider-flash-v1.3 directory}:/models/pplx-decider-flash-v1.3:ro
+    environment:
+      MODEL_PATH: /models/pplx-decider-flash-v1.3
+      CUDA_VISIBLE_DEVICES: "0"
+      DECIDER_MODE: separate
+      MAX_LENGTH: "32768"
+      MAX_IMAGES: "8"
+      HTTP_WORKERS: "32"
+      DECIDER_CACHE_SIZE: "4096"
+      DECIDER_VISION_CACHE_SIZE: "64"
+      DECIDER_MAX_PACK: "8192"
+      DECIDER_MAX_QUEUE: "128"
+    init: true
+    shm_size: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,8 @@
+.git/
+build/
+bin/
+models/
+docs/
+scripts/
+*.md
+.gitignore
